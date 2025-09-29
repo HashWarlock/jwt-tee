@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  jwt-test-app:
+    build: 
+      context: .
+      dockerfile: Dockerfile.test
+    volumes:
+      - /var/run/dstack.sock:/var/run/dstack.sock
+      - .:/app
+    working_dir: /app
+    environment:
+      - DSTACK_SOCKET_PATH=/var/run/dstack.sock
+      - DEBUG=true
+    command: ["tail", "-f", "/dev/null"]
+
+networks:
+  dstack-jwt-network:
+    driver: bridge
